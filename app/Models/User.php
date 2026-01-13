@@ -31,6 +31,7 @@ class User extends Authenticatable implements Auditable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -65,5 +66,13 @@ class User extends Authenticatable implements Auditable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Check if user is admin
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }

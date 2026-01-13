@@ -1,45 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Productos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
-</head>
-<body>
-    <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
-        @csrf
-        <div class="container">
-            <h2 class="center-align">Crear Nuevo Producto</h2>
-            <div class="row">
-                <div class="input-field col s12">
-                    <input type="text" id="name" name="name" required>
-                    <label for="name">Nombre del Producto</label>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Crear Nuevo Producto') }}
+        </h2>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
+                <div class="mb-4">
+                    <a href="{{ route('products.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
+                        ← Volver a Productos
+                    </a>
                 </div>
-                <div class="input-field col s12">
-                    <textarea id="description" name="description" class="materialize-textarea" required></textarea>
-                    <label for="description">Descripción</label>
-                </div>
-                <div class="input-field col s12">
-                    <input type="number" step="0.01" id="price" name="price" required>
-                    <label for="price">Precio</label>
-                </div>
-                <div class="file-field input-field col s12">
-                    <div class="btn">
-                        <span>Imagen</span>
-                        <input type="file" name="image" accept="image/*">
+
+                @if ($errors->any())
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                        <strong class="font-bold">¡Error!</strong>
+                        <ul class="mt-2 list-disc list-inside">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
-                    <div class="file-path-wrapper">
-                        <input class="file-path validate" type="text" placeholder="Sube una imagen del producto">
+                @endif
+
+                <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+
+                    <div class="mb-4">
+                        <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Nombre del Producto:</label>
+                        <input type="text" name="name" id="name" value="{{ old('name') }}" 
+                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
                     </div>
-                </div>
-                <div class="col s12 center-align">
-                    <button type="submit" class="btn waves-effect waves-light">Crear Producto</button>
-                </div>
+
+                    <div class="mb-4">
+                        <label for="description" class="block text-gray-700 text-sm font-bold mb-2">Descripción:</label>
+                        <textarea name="description" id="description" rows="4" 
+                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>{{ old('description') }}</textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="price" class="block text-gray-700 text-sm font-bold mb-2">Precio:</label>
+                        <input type="number" name="price" id="price" step="0.01" min="0" value="{{ old('price') }}" 
+                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="image" class="block text-gray-700 text-sm font-bold mb-2">Imagen del Producto (opcional):</label>
+                        <input type="file" name="image" id="image" accept="image/*" 
+                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                        <p class="text-gray-600 text-xs mt-1">Formatos permitidos: JPEG, PNG, JPG, GIF. Tamaño máximo: 2MB</p>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                            Crear Producto
+                        </button>
+                        <a href="{{ route('products.index') }}" class="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
             </div>
         </div>
-    </form>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-</body>
-</html>
+    </div>
+</x-app-layout>
