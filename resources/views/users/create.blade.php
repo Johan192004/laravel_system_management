@@ -1,78 +1,103 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Crear Nuevo Usuario') }}
-        </h2>
-    </x-slot>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Usuario</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    @include('layouts.navbar')
+    <div class="container" style="margin-top: 20px;">
+        <div class="row">
+            <div class="col s12 m8 offset-m2">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title">Crear Nuevo Usuario</span>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
-                <div class="mb-4">
-                    <a href="{{ route('users.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
-                        ← Volver a Usuarios
-                    </a>
+                        @if ($errors->any())
+                            <div class="card-panel red lighten-4 red-text text-darken-4">
+                                <strong>¡Error!</strong>
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form action="{{ route('users.store') }}" method="POST">
+                            @csrf
+                            
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <i class="material-icons prefix">person</i>
+                                    <input id="name" name="name" type="text" value="{{ old('name') }}" required>
+                                    <label for="name">Nombre</label>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <i class="material-icons prefix">email</i>
+                                    <input id="email" name="email" type="email" value="{{ old('email') }}" required>
+                                    <label for="email">Correo Electrónico</label>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <i class="material-icons prefix">security</i>
+                                    <select name="role" id="role" required>
+                                        <option value="" disabled selected>Seleccione un rol</option>
+                                        <option value="user" {{ old('role') == 'user' ? 'selected' : '' }}>Usuario</option>
+                                        <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Administrador</option>
+                                    </select>
+                                    <label>Rol</label>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <i class="material-icons prefix">lock</i>
+                                    <input id="password" name="password" type="password" required>
+                                    <label for="password">Contraseña</label>
+                                    <span class="helper-text">Mínimo 8 caracteres</span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <i class="material-icons prefix">lock_outline</i>
+                                    <input id="password_confirmation" name="password_confirmation" type="password" required>
+                                    <label for="password_confirmation">Confirmar Contraseña</label>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col s12">
+                                    <button type="submit" class="btn waves-effect waves-light blue">
+                                        <i class="material-icons left">save</i>Crear Usuario
+                                    </button>
+                                    <a href="{{ route('users.index') }}" class="btn waves-effect waves-light grey">
+                                        <i class="material-icons left">cancel</i>Cancelar
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-
-                @if ($errors->any())
-                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
-                        <strong class="font-bold">¡Error!</strong>
-                        <ul class="mt-2 list-disc list-inside">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                <form action="{{ route('users.store') }}" method="POST" class="max-w-2xl">
-                    @csrf
-                    
-                    <div class="mb-4">
-                        <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Nombre:</label>
-                        <input type="text" name="name" id="name" value="{{ old('name') }}" 
-                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
-                    </div>
-                    
-                    <div class="mb-4">
-                        <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Correo Electrónico:</label>
-                        <input type="email" name="email" id="email" value="{{ old('email') }}" 
-                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="role" class="block text-gray-700 text-sm font-bold mb-2">Rol:</label>
-                        <select name="role" id="role" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
-                            <option value="">Seleccione un rol</option>
-                            <option value="user" {{ old('role') == 'user' ? 'selected' : '' }}>Usuario</option>
-                            <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Administrador</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="password" class="block text-gray-700 text-sm font-bold mb-2">Contraseña:</label>
-                        <input type="password" name="password" id="password" 
-                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
-                        <p class="text-gray-600 text-xs mt-1">Mínimo 8 caracteres</p>
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="password_confirmation" class="block text-gray-700 text-sm font-bold mb-2">Confirmar Contraseña:</label>
-                        <input type="password" name="password_confirmation" id="password_confirmation" 
-                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
-                    </div>
-                    
-                    <div class="flex items-center justify-between">
-                        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
-                            Crear Usuario
-                        </button>
-                        <a href="{{ route('users.index') }}" class="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800">
-                            Cancelar
-                        </a>
-                    </div>
-                </form>
             </div>
         </div>
     </div>
-</x-app-layout>
-
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var elems = document.querySelectorAll('select');
+            M.FormSelect.init(elems);
+        });
+    </script>
+</body>
+</html>

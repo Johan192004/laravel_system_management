@@ -61,18 +61,22 @@
                 <div class="bg-gray-50 rounded-lg p-6">
                     <h4 class="text-lg font-semibold mb-4">Accesos Rápidos</h4>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <a href="{{ route('users.index') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
-                            <p class="font-semibold text-gray-700">Ver Usuarios</p>
-                        </a>
-                        <a href="{{ route('users.create') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
-                            <p class="font-semibold text-gray-700">Crear Usuario</p>
-                        </a>
+                        @if(Auth::user()->isAdmin())
+                            <a href="{{ route('users.index') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
+                                <p class="font-semibold text-gray-700">Ver Usuarios</p>
+                            </a>
+                            <a href="{{ route('users.create') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
+                                <p class="font-semibold text-gray-700">Crear Usuario</p>
+                            </a>
+                        @endif
                         <a href="{{ route('products.index') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
                             <p class="font-semibold text-gray-700">Ver Productos</p>
                         </a>
-                        <a href="{{ route('products.create') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
-                            <p class="font-semibold text-gray-700">Crear Producto</p>
-                        </a>
+                        @if(Auth::user()->isAdmin())
+                            <a href="{{ route('products.create') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
+                                <p class="font-semibold text-gray-700">Crear Producto</p>
+                            </a>
+                        @endif
                     </div>
                 </div>
 
