@@ -48,7 +48,7 @@
                         </div>
 
                         <div class="flex gap-2">
-                            @if(Auth::user()->isAdmin())
+                            @if(Auth::user()->isAdmin() || $product->user_id === Auth::id())
                                 <a href="{{ route('products.edit', $product->id) }}" class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700">
                                     Editar
                                 </a>

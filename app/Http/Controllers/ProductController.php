@@ -62,6 +62,9 @@ class ProductController extends Controller
             $validated['image'] = null;
         }
 
+        // Add user_id to validated data
+        $validated['user_id'] = auth()->id();
+
         // Create the product
         try {
             Product::create($validated);
@@ -86,12 +89,23 @@ class ProductController extends Controller
     public function edit($id)
     {
         $product = Product::findOrFail($id);
+        
+        // Check if user owns the product or is admin
+        if (!auth()->user()->isAdmin() && $product->user_id !== auth()->id()) {
+            abort(403, 'Unauthorized. You can only edit your own products.');
+        }
+        
         return view('products.edit', compact('product'));
     }
 
     public function update(Request $request, $id)
     {
         $product = Product::findOrFail($id);
+        
+        // Check if user owns the product or is admin
+        if (!auth()->user()->isAdmin() && $product->user_id !== auth()->id()) {
+            abort(403, 'Unauthorized. You can only edit your own products.');
+        }
 
         // Validate input data
         $validated = $request->validate([
@@ -148,6 +162,12 @@ class ProductController extends Controller
     {
         try {
             $product = Product::findOrFail($id);
+            
+            // Check if user owns the product or is admin
+            if (!auth()->user()->isAdmin() && $product->user_id !== auth()->id()) {
+                abort(403, 'Unauthorized. You can only delete your own products.');
+            }
+            
             $product->delete();
             return redirect()->route('products.index')->with('message', 'Product deleted successfully');
         } catch (\Exception $e) {

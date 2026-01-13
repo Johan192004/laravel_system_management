@@ -72,11 +72,9 @@
                         <a href="{{ route('products.index') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
                             <p class="font-semibold text-gray-700">Ver Productos</p>
                         </a>
-                        @if(Auth::user()->isAdmin())
-                            <a href="{{ route('products.create') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
-                                <p class="font-semibold text-gray-700">Crear Producto</p>
-                            </a>
-                        @endif
+                        <a href="{{ route('products.create') }}" class="bg-white hover:bg-gray-100 border border-gray-200 rounded-lg p-4 text-center transition">
+                            <p class="font-semibold text-gray-700">Crear Producto</p>
+                        </a>
                     </div>
                 </div>
 

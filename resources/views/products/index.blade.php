@@ -14,13 +14,11 @@
                     </div>
                 @endif
 
-                @if(Auth::user()->isAdmin())
-                    <div class="mb-4">
-                        <a href="{{ route('products.create') }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
-                            + Crear Producto
-                        </a>
-                    </div>
-                @endif
+                <div class="mb-4">
+                    <a href="{{ route('products.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md font-semibold text-xs uppercase tracking-widest" style="background-color: #1f2937; color: white; text-decoration: none;">
+                        + Crear Producto
+                    </a>
+                </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @forelse ($products as $product)
@@ -42,7 +40,7 @@
                                     <a href="{{ route('products.show', $product->id) }}" class="flex-1 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-center text-sm">
                                         Ver
                                     </a>
-                                    @if(Auth::user()->isAdmin())
+                                    @if(Auth::user()->isAdmin() || $product->user_id === Auth::id())
                                         <a href="{{ route('products.edit', $product->id) }}" class="flex-1 bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded text-center text-sm">
                                             Editar
                                         </a>

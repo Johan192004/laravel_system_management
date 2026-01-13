@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
                 <div class="mb-4">
-                    <a href="{{ route('products.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
+                    <a href="{{ route('products.index') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md font-semibold text-xs uppercase tracking-widest" style="background-color: #1f2937; color: white; text-decoration: none;">
                         ← Volver a Productos
                     </a>
                 </div>
@@ -63,10 +63,10 @@
                     </div>
 
                     <div class="flex items-center justify-between">
-                        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                        <button type="submit" class="font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" style="background-color: #3b82f6; color: white;">
                             Actualizar Producto
                         </button>
-                        <a href="{{ route('products.index') }}" class="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800">
+                        <a href="{{ route('products.index') }}" class="inline-block align-baseline font-bold text-sm" style="color: #3b82f6;">
                             Cancelar
                         </a>
                     </div>

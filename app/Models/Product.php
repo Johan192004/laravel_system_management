@@ -14,9 +14,15 @@ class Product extends Model implements Auditable
         'description',
         'price',
         'image',
+        'user_id',
     ];
 
     protected $casts = [
         'price' => 'decimal:2',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
